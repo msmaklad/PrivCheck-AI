@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, Component, ErrorInfo, ReactNode } from 'react';
+import React, { useState, useRef, useEffect, Component, type ErrorInfo, type ReactNode } from 'react';
 import {
   ShieldCheck,
   RotateCcw,
@@ -67,8 +67,7 @@ function resolveEnvValue(keys: string[], fallback: string): string {
   try {
     const globalScope = globalThis as Record<string, any>;
     const injectedEnv = globalScope.__PRIVCHECK_ENV__ || {};
-    const nodeEnv = typeof process !== 'undefined' && process.env ? process.env : {};
-
+const nodeEnv: Record<string, string | undefined> =   (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
     for (const key of keys) {
       if (typeof injectedEnv[key] === 'string' && injectedEnv[key].trim() !== '') {
         return injectedEnv[key].trim();
